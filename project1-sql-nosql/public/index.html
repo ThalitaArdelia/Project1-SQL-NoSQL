@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris — SQL + NoSQL State Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>📦 Manajemen Inventaris</h1>
+      <p class="subtitle">CRUD via SQL (server) · Cache via IndexedDB (client) · Preferensi via localStorage</p>
+    </div>
+    <button id="theme-toggle" class="btn btn--ghost">🌙 Gelap</button>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2 id="form-title">Tambah Produk</h2>
+      <form id="product-form" class="form">
+        <label>Nama Produk
+          <input type="text" id="name" required placeholder="Mis. Keyboard Mekanik" />
+        </label>
+        <label>Kategori
+          <input type="text" id="category" required placeholder="Mis. Elektronik" />
+        </label>
+        <label>Harga (Rp)
+          <input type="number" id="price" min="0" step="1" required />
+        </label>
+        <label>Stok
+          <input type="number" id="stock" min="0" step="1" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Simpan</button>
+          <button type="button" id="cancel-edit" class="btn btn--ghost" hidden>Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card card--wide">
+      <div class="card-header">
+        <h2>Daftar Produk</h2>
+        <label class="filter-label">Kategori
+          <select id="filter-category"></select>
+        </label>
+      </div>
+      <p id="status" class="status"></p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="product-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Proyek Pemrograman Web · Sub-CPMK-3.3 · Manajemen State dengan SQL dan NoSQL
+  </footer>
+
+  <script src="idb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
